@@ -1,0 +1,14 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
+await mkdir('mobile-www',{recursive:true});
+let html=await readFile('web/index.html','utf8');
+html=html.replace('<meta charset="UTF-8">','<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;">');
+html=html.replace('<link rel="manifest" href="/manifest.webmanifest">','').replace('src="/app.js"','src="app.js"');
+await writeFile('mobile-www/index.html',html);
+const css=await readFile('web/style.css','utf8');
+await writeFile('mobile-www/style.css',css+'\n.native-app header{height:calc(70px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}.native-app footer{padding-bottom:max(26px,env(safe-area-inset-bottom))}.native-app dialog{max-height:calc(92dvh - env(safe-area-inset-top))}\n');
+const icons=JSON.parse(await readFile('src/data/icons.json','utf8'));
+for(const n of [192,512])await writeFile('mobile-www/icon-'+n+'.png',Buffer.from(JSON.parse(icons['ICON_'+n]),'base64'));
+await writeFile('mobile-www/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#007d61"/><path d="M91 268v-38l119 12 50-130h32l-14 131 105 14c25 4 25 24 0 28l-105 14 14 101h-32l-50-100z" fill="white"/></svg>');
+await build({entryPoints:['mobile/entry.js'],outfile:'mobile-www/app.js',bundle:true,format:'esm',platform:'browser',target:['chrome100','safari15'],minify:true,external:['node:*'],define:{'process.env.NODE_ENV':'"production"'}});
+console.log('Built independent mobile assets: mobile-www/');

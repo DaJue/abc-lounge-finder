@@ -1,0 +1,47 @@
+{
+  "name": "abc-lounge-finder",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "unpdf": "^1.6.0",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/android": "8.5.3",
+    "@capacitor/ios": "8.5.3",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/app": "8.1.2",
+    "core-js": "3.51.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "@capacitor/cli": "8.5.3"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/local-server.mjs",
+    "package:local": "node scripts/package-local.mjs",
+    "build:mobile": "node scripts/build-mobile.mjs",
+    "test:mobile": "node --test mobile/*.test.mjs",
+    "mobile:sync": "cap sync",
+    "test": "node --test scripts/check.test.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "build:userscript": "node scripts/build-userscript.mjs",
+    "test:userscript": "node --test userscript/*.test.mjs mobile/directory.test.mjs",
+    "pretest": "node scripts/build.mjs",
+    "build:userscript:safari": "node scripts/build-userscript.mjs --safari",
+    "test:all": "pnpm build && node --test scripts/check.test.mjs mobile/*.test.mjs userscript/*.test.mjs"
+  },
+  "version": "1.1.1",
+  "description": "Local-first ABC airport lounge finder for Android, Safari Userscripts and desktop",
+  "license": "MIT",
+  "author": "DaJue",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaJue/abc-lounge-finder.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

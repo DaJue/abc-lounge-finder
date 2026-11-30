@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {extractText} from 'unpdf';
+import {makeNativeTransport} from '../mobile/http.js';
+import {createPhoneDirectory} from '../mobile/directory.js';
+import {setSourceTransport} from '../src/sources.js';
+const seed=JSON.parse(await readFile('src/data/seed.json','utf8'));const store=new Map();const requests=[];
+const transport=makeNativeTransport(async options=>{
+ requests.push(options.url);
+ const r=await fetch(options.url,{method:options.method,headers:options.headers,body:options.data?JSON.stringify(options.data):undefined,signal:AbortSignal.timeout(18000)});
+ return {status:r.status,headers:Object.fromEntries(r.headers),data:r.status===304?'':options.responseType==='arraybuffer'?Buffer.from(await r.arrayBuffer()).toString('base64'):await r.text()};
+});
+setSourceTransport(transport);
+const settings={seed,read:async k=>store.get(k),write:async(k,v)=>store.set(k,v),extract:async bytes=>(await extractText(bytes,{mergePages:true})).text};
+const phone=createPhoneDirectory(settings);
+const first=await(await phone.handle('https://phone.internal/api/catalog')).json();
+assert.equal(first.domestic.status,'fresh');assert.equal(first.overseas.status,'fresh');assert.ok(first.domestic.items.length>=20);assert.ok(first.overseas.items.length>=20);
+assert.ok(requests.every(url=>!url.includes('4173')&&!url.includes('192.168.')&&!url.includes('chatgpt.site')));
+const r=await(await phone.handle('https://phone.internal/api/lounge?station=A10010&code=N03530')).json();assert.ok(r.detail.location);assert.ok(r.detail.hours);
+setSourceTransport(async()=>{throw new Error('模拟手机关闭网络');});
+const restarted=createPhoneDirectory(settings);const offline=await(await restarted.handle('https://phone.internal/api/catalog')).json();assert.equal(offline.domestic.status,'stale');assert.equal(offline.domestic.checkedAt,first.domestic.checkedAt);
+console.log(JSON.stringify({scope:'手机核心逻辑（以Node HTTP模拟原生桥，未替代真机测试）',domestic:first.domestic.items.length,overseas:first.overseas.items.length,officialNetworkRequests:requests.length,computerServerRequests:0,offlineRestart:'passed',lounge:r.detail.name}));
+setSourceTransport(null);

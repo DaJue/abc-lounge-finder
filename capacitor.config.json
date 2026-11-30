@@ -1,0 +1,10 @@
+{
+  "appId": "com.personal.abclounge",
+  "appName": "贵宾厅查询",
+  "webDir": "mobile-www",
+  "backgroundColor": "#ffffff",
+  "loggingBehavior": "none",
+  "android": {"allowMixedContent": false},
+  "ios": {"contentInset": "automatic", "allowsLinkPreview": false},
+  "plugins": {"CapacitorHttp": {"enabled": false}}
+}

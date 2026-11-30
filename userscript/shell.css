@@ -1,0 +1,26 @@
+/* A bounded, native scroll area independent of the host page's overflow lock. */
+.abc-scroll {
+ display: block;
+ width: 100%;
+ height: 100%;
+ min-height: 0;
+ overflow-x: hidden;
+ overflow-y: auto;
+ overscroll-behavior-y: contain;
+ -webkit-overflow-scrolling: touch;
+ touch-action: pan-y pinch-zoom;
+}
+.abc-shell {
+ background: #fff;
+ min-height: 100%;
+ padding-top: env(safe-area-inset-top);
+ padding-bottom: env(safe-area-inset-bottom);
+}
+dialog {
+ overflow-x: hidden;
+ overflow-y: auto;
+ overscroll-behavior-y: contain;
+ -webkit-overflow-scrolling: touch;
+ touch-action: pan-y pinch-zoom;
+}
+code { font-size: 12px; }

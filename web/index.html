@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#007d61"><meta name="description" content="查询农行境内、境外及港澳台机场贵宾厅。按卡种、国家、城市和机场筛选，每次查询前检查官方名单。"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="贵宾厅查询"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"><title>农行贵宾厅查询</title></head>
+<body>
+<header><a class="brand" href="/" aria-label="农行贵宾厅查询首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17v-4l9 1 4-10h3l-1 10 8 1c3 0 3 2 0 2l-8 1 1 9h-3l-4-10z"/></svg><span>农行贵宾厅查询</span></a><button id="install" class="outline"><span aria-hidden="true">＋</span> 添加到主屏幕</button></header>
+<main class="layout"><section class="workspace" aria-label="贵宾厅查询">
+<div class="intro"><h1>查找下一程的休息空间</h1><p>来源：农行官网及官网指定服务商</p></div>
+<form id="search-form" role="search"><label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="城市、机场名称或三字码" aria-label="城市、机场名称或三字码" autocomplete="off"><button id="search-button" type="submit" class="primary">查询</button></label></form>
+<div class="tabs" role="tablist" aria-label="机场区域"><button role="tab" id="domestic-tab" aria-controls="results-panel" aria-selected="true" data-scope="domestic">境内机场</button><button role="tab" id="overseas-tab" aria-controls="results-panel" aria-selected="false" data-scope="overseas">境外及港澳台</button></div>
+<div class="filters"><label class="card-filter">卡种／权益<select id="card"><option value="">全部卡种／权益</option></select></label><label>国家／地区<select id="country"><option value="">全部国家／地区</option></select></label><label>城市<select id="city"><option value="">全部城市</option></select></label><label>机场<select id="airport"><option value="">全部机场</option></select></label></div>
+<div id="card-note" class="notice hidden"></div>
+<div id="sync" class="sync" role="status" aria-live="polite">正在检查官方名单…</div>
+<section id="results-panel" role="tabpanel" aria-labelledby="domestic-tab"><div class="results-heading"><div><h2>机场服务列表 <span id="count"></span></h2><p id="source-time"></p></div><div class="result-actions"><button id="favorite-toggle" aria-pressed="false" class="text-button">仅看收藏</button><button id="refresh" class="text-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>刷新名单</button></div></div><div id="results" aria-busy="true"><div class="empty">正在从官方来源更新名单…</div></div><button id="more" class="outline hidden">显示更多机场</button></section>
+</section>
+<aside><div class="guide"><h2>使用前确认</h2><p>请核对卡种权益、航站楼及预约要求。</p><div class="guide-links"><a id="official-link" href="https://www.abchina.com.cn/cn/CreditCard/CardServices/AirportVIP/" target="_blank" rel="noopener">农行官方服务说明 <span aria-hidden="true">↗</span></a><button id="about" class="text-button">数据与更新 <span aria-hidden="true">↗</span></button></div><p class="small">每次查询前检查官方名单。更新失败时，将明确提示并保留上次数据。</p></div><div class="card-guide"><span class="small">常用卡种</span><button id="visa-filter">Visa YES 育见白金卡<small>教育工作者版 · 筛选权益</small><span aria-hidden="true">→</span></button></div></aside>
+</main>
+<footer>非农行官方应用 · 仅整合已接入的公开名单 · 权益以官方实时规则为准</footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><div><p id="modal-kicker"></p><h2 id="modal-title"></h2></div><button id="close-modal" aria-label="关闭详情" class="icon-button">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" class="hidden"></div>
+<script src="/app.js" type="module"></script></body></html>
